@@ -41,16 +41,32 @@ func _physics_process(_delta):
 func choose_next_cell() -> Vector2i:
 	if not is_instance_valid(player):
 		return current_cell
-
+	
 	var player_cell := tile_map.local_to_map(
 		tile_map.to_local(player.global_position)
 	)
-
+	
 	var path := find_path(current_cell, player_cell)
-
+	
 	if path.size() > 1:
 		return path[1]
+	
+	return find_escape_cell()
 
+
+func find_escape_cell() -> Vector2i:
+	var directions := [
+		Vector2i.RIGHT,
+		Vector2i.LEFT,
+		Vector2i.UP,
+		Vector2i.DOWN]
+	
+	for direction: Vector2i in directions:
+		var next := current_cell + direction
+	
+		if is_cell_safe(next):
+			return next
+	
 	return current_cell
 
 
