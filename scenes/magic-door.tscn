@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dcna0notawky1"]
+
+[ext_resource type="Texture2D" uid="uid://d2p8svwxs6wlo" path="res://assets/temp/porta-magica/porta-magica.png" id="1_380wo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ec6vt"]
+size = Vector2(16, 16)
+
+[node name="Area2D" type="Area2D" unique_id=1308534065]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944836449]
+shape = SubResource("RectangleShape2D_ec6vt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1343908300]
+texture = ExtResource("1_380wo")
