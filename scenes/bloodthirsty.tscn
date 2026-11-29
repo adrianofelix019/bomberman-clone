@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://kby0pm8lp5fl"]
 
 [ext_resource type="Script" uid="uid://btp8vtuvts5po" path="res://scripts/bloodthirsty.gd" id="1_og67a"]
-[ext_resource type="Texture2D" uid="uid://buul5k6d7pwf2" path="res://assets/temp/bloodthirsty-2.png" id="2_og67a"]
+[ext_resource type="Texture2D" uid="uid://bsmagqh6tyye3" path="res://assets/temp/lobisomen/lobisomen.png" id="2_og67a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ec6vt"]
 size = Vector2(12, 11)
