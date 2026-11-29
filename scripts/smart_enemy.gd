@@ -12,6 +12,7 @@ var target_cell: Vector2i
 
 
 func _ready():
+	$AnimatedSprite2D.play("walk")
 	current_cell = tile_map.local_to_map(
 		tile_map.to_local(global_position)
 	)

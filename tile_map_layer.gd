@@ -2,10 +2,10 @@ class_name GameMap
 extends TileMapLayer
 
 const BUSH_ON_FIRE_SOURCE_ID := 4
-const BREAKABLE_SOURCE_ID := 3
+const BREAKABLE_CELL_SOURCE_ID := 3
 const GROUND_SOURCE_ID := 0
 const BREAKABLE_TILE := Vector2i(0, 0)
-const UNBREAKABLE_TILE_SOURCE_ID := 1
+const UNBREAKABLE_CELL_SOURCE_ID := 1
 const MAP_WIDTH := 18
 const MAP_HEIGHT := 16
 const BREAK_AMOUNT := 35
@@ -31,7 +31,7 @@ func generate_breakable_blocks() -> void:
 		for x in range(1, MAP_WIDTH - 1):
 			var cell := Vector2i(x, y)
 			
-			if get_cell_source_id(cell) == 1:
+			if get_cell_source_id(cell) == UNBREAKABLE_CELL_SOURCE_ID:
 				continue
 			
 			if is_player_spawn_area(cell):
@@ -41,8 +41,12 @@ func generate_breakable_blocks() -> void:
 	possible_cells.shuffle()
 	
 	var amount = min(BREAK_AMOUNT, possible_cells.size())
-	for i in range(amount):
-		set_cell(possible_cells[i], BREAKABLE_SOURCE_ID, BREAKABLE_TILE)
+	for index: int in range(amount):
+		set_cell(
+			possible_cells[index],
+			 BREAKABLE_CELL_SOURCE_ID,
+			 BREAKABLE_TILE
+		)
 
 
 func is_player_spawn_area(cell: Vector2i) -> bool:
@@ -58,7 +62,7 @@ func is_player_spawn_area(cell: Vector2i) -> bool:
 func destroy_breakable_block(cell: Vector2i) -> bool:
 	var cell_source_id := get_cell_source_id(cell)
 	
-	if cell_source_id != BREAKABLE_SOURCE_ID:
+	if cell_source_id != BREAKABLE_CELL_SOURCE_ID:
 		return false
 	
 	set_bush_on_fire(cell)
@@ -84,14 +88,14 @@ func get_explosion_cells(origin: Vector2i) -> Array[Vector2i]:
 			
 			explosions_cells.append(cell)
 			
-			if get_cell_source_id(cell) == BREAKABLE_SOURCE_ID:
+			if get_cell_source_id(cell) == BREAKABLE_CELL_SOURCE_ID:
 				break
 	
 	return explosions_cells
 
 
 func is_explosion_blocked(cell: Vector2i) -> bool:
-	return get_cell_source_id(cell) == UNBREAKABLE_TILE_SOURCE_ID
+	return get_cell_source_id(cell) == UNBREAKABLE_CELL_SOURCE_ID
 
 
 func set_bush_on_fire(cell: Vector2i) -> void:
@@ -100,11 +104,6 @@ func set_bush_on_fire(cell: Vector2i) -> void:
 	fire_bush.global_position = to_global(
 		map_to_local(cell)
 	)
-		
-	#set_cell(
-		#cell,
-		#GROUND_SOURCE_ID,
-		#Vector2i.ZERO
-	#)
+	
 	get_parent().add_child(fire_bush)
 	
