@@ -16,12 +16,17 @@ const DIRECTIONS := [
 	Vector2i.DOWN
 ]
 
+var secret_door_position: Vector2i
+var has_secret_door := false
+
 @export var explosion_range := 1
 @onready var burning_bush_tscn = preload("res://scenes/burning_bush.tscn")
+@onready var secret_door_tscn = preload("res://scenes/magic-door.tscn")
 
 
 func _ready() -> void:
 	generate_breakable_blocks()
+	place_secret_door()
 
 
 func generate_breakable_blocks() -> void:
@@ -44,8 +49,8 @@ func generate_breakable_blocks() -> void:
 	for index: int in range(amount):
 		set_cell(
 			possible_cells[index],
-			 BREAKABLE_CELL_SOURCE_ID,
-			 BREAKABLE_TILE
+			BREAKABLE_CELL_SOURCE_ID,
+			BREAKABLE_TILE
 		)
 
 
@@ -106,4 +111,30 @@ func set_bush_on_fire(cell: Vector2i) -> void:
 	)
 	
 	get_parent().add_child(fire_bush)
+
+
+func place_secret_door() -> void:
+	var bush_positions: Array[Vector2i] = []
 	
+	for row in range(MAP_WIDTH):
+		for column in range(MAP_HEIGHT):
+			var cell := Vector2i(row, column)
+			if is_bush(cell):
+				bush_positions.append(cell)
+	if bush_positions.is_empty():
+		return
+		
+	secret_door_position = bush_positions.pick_random()
+	has_secret_door = true
+	if has_secret_door:
+		draw_secret_door()
+
+
+func draw_secret_door() -> void:
+	var secret_door: Area2D = secret_door_tscn.instantiate()
+	secret_door.position = map_to_local(secret_door_position)
+	add_child(secret_door)
+
+
+func is_bush(cell_position) -> bool:
+	return get_cell_source_id(cell_position) == BREAKABLE_CELL_SOURCE_ID
