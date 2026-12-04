@@ -36,3 +36,4 @@ shape = SubResource("RectangleShape2D_ec6vt")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1354954214]
 sprite_frames = SubResource("SpriteFrames_ec6vt")
 animation = &"walk"
+frame_progress = 0.98127604

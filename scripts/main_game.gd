@@ -17,7 +17,7 @@ var smart_enemy_scene := preload("res://scenes/smart_enemy.tscn")
 func _ready() -> void:
 	spawn_bomber_guy()
 	spawn_enemy()
-	spawn_smart()
+	# spawn_smart()
 
 
 func spawn_bomber_guy() -> void:
@@ -43,7 +43,6 @@ func spawn_enemy() -> void:
 		var _global_position := tile_map.to_global(local_position)
 		
 		add_child(enemy)
-	spawn_bloodthirsty()
 
 
 func spawn_bloodthirsty() -> void:
