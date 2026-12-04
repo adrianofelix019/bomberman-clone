@@ -1,18 +1,40 @@
 [gd_scene format=3 uid="uid://bxdcjqs70ttos"]
 
-[ext_resource type="Texture2D" uid="uid://m3ilnnmcslwx" path="res://assets/temp/bomb.png" id="1_4kkau"]
 [ext_resource type="Script" uid="uid://dee56dkkmgv5o" path="res://scripts/bomb.gd" id="1_vpdcx"]
+[ext_resource type="Texture2D" uid="uid://geet7ugro1uq" path="res://assets/temp/old-womans-breast/old-womans-breast1.png" id="3_1hf1o"]
+[ext_resource type="Texture2D" uid="uid://yr4f73j1dffn" path="res://assets/temp/old-womans-breast/old-womans-breast2.png" id="4_56fam"]
+[ext_resource type="Texture2D" uid="uid://d054jfhcqbyq0" path="res://assets/temp/old-womans-breast/old-womans-breast3.png" id="5_8lqhf"]
+[ext_resource type="Texture2D" uid="uid://csy6g0sqevhgv" path="res://assets/temp/old-womans-breast/old-womans-breast4.png" id="6_7nxw5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ec6vt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1hf1o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_56fam")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8lqhf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7nxw5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.2
+}]
 
 [node name="Bomb" type="Node2D" unique_id=1625723661 groups=["bombs"]]
 script = ExtResource("1_vpdcx")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=878044486 groups=["bombs"]]
-z_index = 1
-position = Vector2(4.7683716e-07, 4.7683716e-07)
-texture = ExtResource("1_4kkau")
-
 [node name="Timer" type="Timer" parent="." unique_id=1146152396]
 wait_time = 2.5
 autostart = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=18029164]
+sprite_frames = SubResource("SpriteFrames_ec6vt")
+frame_progress = 0.4772746
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

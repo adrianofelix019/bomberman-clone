@@ -4,6 +4,10 @@ extends Node2D
 @onready var bomber_guy := $"../BomberGuy"
 
 
+func _ready() -> void:
+	$AnimatedSprite2D.play("default")
+
+
 func explode() -> void:
 	var explosion := preload("res://scenes/explosion.tscn")
 	var explosion_instance := explosion.instantiate()
