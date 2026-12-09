@@ -25,3 +25,7 @@ Thumbs.db
 # Arquivos de backup
 *.bak
 *.backup
+
+# Ferramentas locais de desenvolvimento
+/addons/godot_ai/
+/addons/.godot_ai_update/

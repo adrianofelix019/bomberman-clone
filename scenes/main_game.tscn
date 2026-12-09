@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cgybyj7pnfsl6" path="res://scripts/main_game.gd" id="1_ipu61"]
 [ext_resource type="Texture2D" uid="uid://bmjiko5s0msx1" path="res://assets/temp/ground-2.png" id="2_ygxny"]
-[ext_resource type="Texture2D" uid="uid://m3ilnnmcslwx" path="res://assets/temp/bomb.png" id="3_0rdsr"]
 [ext_resource type="Texture2D" uid="uid://cwdl278ltaifj" path="res://assets/temp/unbreakable.png" id="3_ygxny"]
 [ext_resource type="Script" uid="uid://cupc74ivt3x7a" path="res://tile_map_layer.gd" id="5_ipu61"]
 [ext_resource type="Texture2D" uid="uid://dm3ic30kc30uf" path="res://assets/temp/bush.png" id="5_ygxny"]
@@ -23,10 +22,6 @@ texture = ExtResource("3_ygxny")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.115197, -5.935337, -0.5395756, -8, 6.4749146, -6.4749136, 8, -0.17985725, 6.2950554, 6.4749146, 0, 8, -6.4749146, 6.4749146, -8, -0.17985725)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ygxny"]
-texture = ExtResource("3_0rdsr")
-0:0/0 = 0
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wi4c7"]
 texture = ExtResource("5_ygxny")
 0:0/0 = 0
@@ -45,7 +40,6 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/physics_material = SubResource("PhysicsMaterial_ygxny")
 sources/0 = SubResource("TileSetAtlasSource_72e8q")
 sources/1 = SubResource("TileSetAtlasSource_ipu61")
-sources/2 = SubResource("TileSetAtlasSource_ygxny")
 sources/3 = SubResource("TileSetAtlasSource_wi4c7")
 sources/4 = SubResource("TileSetAtlasSource_70vka")
 sources/5 = SubResource("TileSetAtlasSource_2l77h")
