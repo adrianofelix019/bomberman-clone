@@ -8,7 +8,6 @@ const BREAKABLE_SOURCE_ID = 3
 @onready var tile_map: GameMap = $"../TileMapLayer"
 @onready var sprite: Sprite2D = $Sprite
 
-@export var center_texture: Texture2D
 @export var horizontal_texture: Texture2D
 @export var tip_texture: Texture2D
 
@@ -42,9 +41,9 @@ func create_explosion_at(
 	animated_sprite.hide()
 
 	if cell == origin:
-		current_sprite.texture = center_texture
-		current_sprite.rotation = 0.0
-		current_sprite.show()
+		current_sprite.hide()
+		animated_sprite.show()
+		animated_sprite.play("center")
 	else:
 		var direction := Vector2i(
 			sign(cell.x - origin.x),

@@ -47,6 +47,7 @@ O editor estava com `res://scenes/explosion.tscn` aberta durante a inspeção; e
 - Conversão entre posição global e célula da grade; emissão do sinal `player_moved` quando a célula muda.
 - Colocação de bomba com K; limite atual de uma bomba ativa no grupo `bombs`.
 - A explosão se propaga nas quatro direções até o alcance configurado, para em blocos inquebráveis e destrói blocos quebráveis.
+- Centro e pontas usam as animações não repetidas `center` e `default` do `AnimatedSprite2D`; os segmentos retos usam sprites estáticos.
 - Geração de 35 blocos quebráveis em posições embaralhadas, evitando o spawn do jogador e as células imediatamente à esquerda/direita.
 - Porta secreta posicionada sob bloco quebrável e revelada quando esse bloco é destruído; entrar nela muda para a cena de transição.
 - Inimigo básico alterna entre períodos de movimento aleatório e perseguição; colisão com o jogador chama `die()`.

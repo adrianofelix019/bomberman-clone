@@ -1,58 +1,17 @@
 [gd_scene format=3 uid="uid://dpykig445qcnv"]
 
 [ext_resource type="Script" uid="uid://pmxl177soyh6" path="res://scripts/explosion.gd" id="1_nfeox"]
-[ext_resource type="Texture2D" uid="uid://bv8y1ph8kpx15" path="res://assets/temp/fire-center.png" id="2_aw4cw"]
 [ext_resource type="Texture2D" uid="uid://bb7f5p2ksq1u3" path="res://assets/temp/fire.png" id="2_nfeox"]
 [ext_resource type="Texture2D" uid="uid://e467gi17gabr" path="res://assets/temp/fire-tip-right.png" id="4_3el85"]
-[ext_resource type="Texture2D" uid="uid://ckbtpo4wkr1yx" path="res://assets/temp/fire-tip-right-animation/fire-tip-right1.png" id="5_l208b"]
-[ext_resource type="Texture2D" uid="uid://685nqmnnin1f" path="res://assets/temp/fire-tip-right-animation/fire-tip-right2.png" id="6_dvsvq"]
-[ext_resource type="Texture2D" uid="uid://cjtyov5glkc75" path="res://assets/temp/fire-tip-right-animation/fire-tip-right3.png" id="7_4hpr0"]
-[ext_resource type="Texture2D" uid="uid://gjj652jmpxxf" path="res://assets/temp/fire-tip-right-animation/fire-tip-right4.png" id="8_dcqkm"]
-[ext_resource type="Texture2D" uid="uid://b8njh6pivmat6" path="res://assets/temp/fire-tip-right-animation/fire-tip-right5.png" id="9_pw7mt"]
-[ext_resource type="Texture2D" uid="uid://cqhh4tnkyxl8t" path="res://assets/temp/fire-tip-right-animation/fire-tip-right6.png" id="10_x2c5d"]
-[ext_resource type="Texture2D" uid="uid://rkx3c4acbt3y" path="res://assets/temp/fire-tip-right-animation/fire-tip-right7.png" id="11_0j0nb"]
-[ext_resource type="Texture2D" uid="uid://b6mc4lfnkxq12" path="res://assets/temp/fire-tip-right-animation/fire-tip-right8.png" id="12_xe657"]
+[ext_resource type="SpriteFrames" uid="uid://cywxgbiuxn2fm" path="res://scenes/explosion_frames.tres" id="4_hbmxj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ec6vt"]
 size = Vector2(16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_ec6vt"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("5_l208b")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_dvsvq")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_4hpr0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_dcqkm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_pw7mt")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_x2c5d")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_0j0nb")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_xe657")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 24.0
-}]
 
 [node name="Explosion" type="Area2D" unique_id=1409380244]
 collision_layer = 0
 collision_mask = 6
 script = ExtResource("1_nfeox")
-center_texture = ExtResource("2_aw4cw")
 horizontal_texture = ExtResource("2_nfeox")
 tip_texture = ExtResource("4_3el85")
 
@@ -69,7 +28,8 @@ autostart = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=207783613]
 visible = false
-sprite_frames = SubResource("SpriteFrames_ec6vt")
+sprite_frames = ExtResource("4_hbmxj")
+animation = &"center"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
