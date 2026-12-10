@@ -1,13 +1,18 @@
 extends StaticBody2D
 
 
+const CLOSED_DOOR_TEXTURE := preload("res://assets/temp/porta-magica/closed-door.png")
+const OPEN_DOOR_TEXTURE := preload("res://assets/temp/porta-magica/porta-magica.png")
+
 @onready var blocker: CollisionShape2D = $CollisionShape2D
 @onready var entrance: Area2D = $Entrance
+@onready var sprite: Sprite2D = $Sprite2D
 
 var is_locked := false
 
 
 func _ready() -> void:
+	sprite.texture = CLOSED_DOOR_TEXTURE
 	set_process(false)
 
 
@@ -28,6 +33,7 @@ func _process(_delta: float) -> void:
 func _apply_lock_state() -> void:
 	blocker.set_deferred("disabled", not is_locked)
 	entrance.set_deferred("monitoring", not is_locked)
+	sprite.texture = CLOSED_DOOR_TEXTURE if is_locked else OPEN_DOOR_TEXTURE
 
 
 func _on_entrance_body_entered(body: Node2D) -> void:
