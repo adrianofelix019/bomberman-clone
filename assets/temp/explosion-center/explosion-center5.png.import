@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byp74v0tj2yjn"
-path="res://.godot/imported/fire-center1.png-024931488b9644e2fbd6e6a43c6e9e6c.ctex"
+uid="uid://ba5gwur5ax443"
+path="res://.godot/imported/explosion-center5.png-f18cd7c41387365a96597eef3838a616.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/temp/explosion-center/fire-center1.png"
-dest_files=["res://.godot/imported/fire-center1.png-024931488b9644e2fbd6e6a43c6e9e6c.ctex"]
+source_file="res://assets/temp/explosion-center/explosion-center5.png"
+dest_files=["res://.godot/imported/explosion-center5.png-f18cd7c41387365a96597eef3838a616.ctex"]
 
 [params]
 
