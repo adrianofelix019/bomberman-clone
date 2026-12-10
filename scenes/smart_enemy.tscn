@@ -25,7 +25,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="SmartEnemy" type="CharacterBody2D" unique_id=1574171582]
+[node name="SmartEnemy" type="CharacterBody2D" unique_id=1574171582 groups=["enemies"]]
 collision_layer = 4
 collision_mask = 11
 script = ExtResource("1_8hkkv")

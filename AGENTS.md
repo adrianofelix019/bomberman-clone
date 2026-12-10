@@ -49,7 +49,7 @@ O editor estava com `res://scenes/explosion.tscn` aberta durante a inspeção; e
 - A explosão se propaga nas quatro direções até o alcance configurado, para em blocos inquebráveis e destrói blocos quebráveis.
 - Centro e pontas usam as animações não repetidas `center` e `default` do `AnimatedSprite2D`; os segmentos retos usam sprites estáticos.
 - Geração de 35 blocos quebráveis em posições embaralhadas, evitando o spawn do jogador e as células imediatamente à esquerda/direita.
-- Porta secreta posicionada sob bloco quebrável e revelada quando esse bloco é destruído; entrar nela muda para a cena de transição.
+- Porta secreta posicionada sob bloco quebrável e revelada quando esse bloco é destruído; enquanto houver inimigos no grupo `enemies`, seu corpo sólido bloqueia o jogador. Quando o grupo fica vazio, o bloqueio é removido e a entrada leva à cena de transição.
 - Inimigo básico alterna entre períodos de movimento aleatório e perseguição; colisão com o jogador chama `die()`.
 - Inimigos Bloodthirsty e Smart usam busca em largura para encontrar uma rota; Smart também considera o alcance de bombas ao escolher células seguras.
 - A cena principal atualmente instancia inimigos comuns. A chamada para `spawn_smart()` está comentada e `spawn_bloodthirsty()` não é chamada no fluxo observado.

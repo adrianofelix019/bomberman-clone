@@ -3,17 +3,30 @@
 [ext_resource type="Texture2D" uid="uid://d2p8svwxs6wlo" path="res://assets/temp/porta-magica/porta-magica.png" id="1_380wo"]
 [ext_resource type="Script" uid="uid://cvlp34sb5q1rt" path="res://scripts/magic_door.gd" id="1_jntwl"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ec6vt"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
 size = Vector2(16, 16)
 
-[node name="Area2D" type="Area2D" unique_id=1308534065]
-collision_mask = 2
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(16, 16)
+
+[node name="MagicDoor" type="StaticBody2D" unique_id=1308534065]
+collision_layer = 1
+collision_mask = 0
 script = ExtResource("1_jntwl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944836449]
-shape = SubResource("RectangleShape2D_ec6vt")
+disabled = true
+shape = SubResource("RectangleShape2D_blocker")
+
+[node name="Entrance" type="Area2D" parent="." unique_id=1944836450]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance" unique_id=1944836451]
+shape = SubResource("RectangleShape2D_trigger")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1343908300]
 texture = ExtResource("1_380wo")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Entrance" to="." method="_on_entrance_body_entered"]

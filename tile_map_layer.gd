@@ -18,7 +18,7 @@ const DIRECTIONS := [
 
 var secret_door_position: Vector2i
 var has_secret_door := false
-var secret_door: Area2D
+var secret_door: StaticBody2D
 
 @export var explosion_range := 1
 @onready var burning_bush_tscn = preload("res://scenes/burning_bush.tscn")
@@ -85,8 +85,7 @@ func destroy_breakable_block(cell: Vector2i) -> bool:
 
 
 func reveal_secret_door() -> void:
-	secret_door.visible = true
-	secret_door.set_deferred("monitoring", true)
+	secret_door.reveal()
 
 
 func get_explosion_cells(origin: Vector2i) -> Array[Vector2i]:
@@ -142,7 +141,6 @@ func draw_secret_door() -> void:
 	secret_door = secret_door_tscn.instantiate()
 	secret_door.position = map_to_local(secret_door_position)
 	secret_door.visible = false
-	secret_door.monitoring = false
 	add_child(secret_door)
 
 
