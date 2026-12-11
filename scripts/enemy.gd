@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 
 const SPEED := 20
-const CHASE_MIN_TIME := 3.0
-const CHASE_MAX_TIME := 5.0
+const CHASE_MIN_TIME := 4.0
+const CHASE_MAX_TIME := 6.0
 const RANDOM_MIN_TIME := 2.0
 const RANDOM_MAX_TIME := 4.0
 
