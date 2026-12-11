@@ -2,7 +2,7 @@ extends StaticBody2D
 
 
 const CLOSED_DOOR_TEXTURE := preload("res://assets/temp/porta-magica/closed-door.png")
-const OPEN_DOOR_TEXTURE := preload("res://assets/temp/porta-magica/porta-magica.png")
+const OPEN_DOOR_TEXTURE := preload("res://assets/temp/porta-magica/open-door.png")
 
 @onready var blocker: CollisionShape2D = $CollisionShape2D
 @onready var entrance: Area2D = $Entrance

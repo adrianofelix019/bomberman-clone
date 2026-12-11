@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2p8svwxs6wlo"
-path="res://.godot/imported/porta-magica.png-727a397ee48faf05a98f0d1679ba7e1a.ctex"
+uid="uid://jlw3lhvfyf2a"
+path="res://.godot/imported/open-door.png-33c3c62d492cee0610559f53917dad68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/temp/porta-magica/porta-magica.png"
-dest_files=["res://.godot/imported/porta-magica.png-727a397ee48faf05a98f0d1679ba7e1a.ctex"]
+source_file="res://assets/temp/porta-magica/open-door.png"
+dest_files=["res://.godot/imported/open-door.png-33c3c62d492cee0610559f53917dad68.ctex"]
 
 [params]
 
