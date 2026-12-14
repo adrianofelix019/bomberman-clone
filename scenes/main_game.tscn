@@ -57,3 +57,40 @@ script = ExtResource("5_ipu61")
 
 [node name="PauseController" type="Node" parent="." unique_id=1957626895]
 script = ExtResource("8_70vka")
+
+[node name="PauseCanvas" type="CanvasLayer" parent="PauseController" unique_id=1536699978]
+
+[node name="Overlay" type="Control" parent="PauseController/PauseCanvas" unique_id=1975259140]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dimmer" type="ColorRect" parent="PauseController/PauseCanvas/Overlay" unique_id=1591698000]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="PauseMenu" type="CenterContainer" parent="PauseController/PauseCanvas/Overlay" unique_id=1521297517]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Menu" type="VBoxContainer" parent="PauseController/PauseCanvas/Overlay/PauseMenu" unique_id=1384953013]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PausedLabel" type="Label" parent="PauseController/PauseCanvas/Overlay/PauseMenu/Menu" unique_id=374337114]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "PAUSADO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="Button" parent="PauseController/PauseCanvas/Overlay/PauseMenu/Menu" unique_id=471858226]
+layout_mode = 2
+text = "Sair do jogo"
+
+[connection signal="pressed" from="PauseController/PauseCanvas/Overlay/PauseMenu/Menu/ExitButton" to="PauseController" method="_on_exit_button_pressed"]
