@@ -45,6 +45,7 @@ O editor estava com `res://scenes/explosion.tscn` aberta durante a inspeção; e
 
 - Movimento do jogador em 4 direções, velocidade 40, colisão com `CharacterBody2D` e animações front/back/side.
 - Conversão entre posição global e célula da grade; emissão do sinal `player_moved` quando a célula muda.
+- `Esc` pausa e retoma o jogo pelo `PauseController`; o controlador processa entrada mesmo enquanto a árvore está pausada.
 - Colocação de bomba com K; limite atual de uma bomba ativa no grupo `bombs`.
 - A explosão se propaga nas quatro direções até o alcance configurado, para em blocos inquebráveis e destrói blocos quebráveis.
 - Centro e pontas usam as animações não repetidas `center` e `default` do `AnimatedSprite2D`; os segmentos retos usam sprites estáticos.
