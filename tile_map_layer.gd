@@ -9,6 +9,8 @@ const UNBREAKABLE_CELL_SOURCE_ID := 1
 const MAP_WIDTH := 18
 const MAP_HEIGHT := 16
 const BREAK_AMOUNT := 35
+const CACTUS_COVERAGE := 0.10
+const CACTUS_TEXTURE := preload("res://assets/temp/cactus/cactus.png")
 const DIRECTIONS := [
 	Vector2i.RIGHT,
 	Vector2i.LEFT,
@@ -27,7 +29,39 @@ var secret_door: StaticBody2D
 
 func _ready() -> void:
 	generate_breakable_blocks()
+	place_cacti_on_unbreakable_cells()
 	place_secret_door()
+
+
+func place_cacti_on_unbreakable_cells() -> void:
+	var unbreakable_cells: Array[Vector2i] = []
+	var map_bounds := get_used_rect()
+
+	for cell in get_used_cells():
+		var is_inside_border := (
+			cell.x > map_bounds.position.x
+			and cell.x < map_bounds.end.x - 1
+			and cell.y > map_bounds.position.y
+			and cell.y < map_bounds.end.y - 1
+		)
+		var is_alternating_wall := cell.x % 2 == 0 and cell.y % 2 == 0
+
+		if (
+			get_cell_source_id(cell) == UNBREAKABLE_CELL_SOURCE_ID
+			and is_inside_border
+			and is_alternating_wall
+		):
+			unbreakable_cells.append(cell)
+
+	unbreakable_cells.shuffle()
+	var cactus_amount := roundi(unbreakable_cells.size() * CACTUS_COVERAGE)
+
+	for index in range(cactus_amount):
+		var cactus := Sprite2D.new()
+		cactus.texture = CACTUS_TEXTURE
+		cactus.position = map_to_local(unbreakable_cells[index])
+		cactus.z_index = 1
+		add_child(cactus)
 
 
 func generate_breakable_blocks() -> void:

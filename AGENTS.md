@@ -48,6 +48,7 @@ O editor estava com `res://scenes/explosion.tscn` aberta durante a inspeção; e
 - `Esc` pausa e retoma o jogo pelo `PauseController`; o controlador processa entrada mesmo enquanto a árvore está pausada. Uma camada `CanvasLayer` escurece a tela e exibe `PAUSADO` durante a pausa. O botão `Sair do jogo` fecha a aplicação e recebe foco ao pausar, permitindo ativação por clique, Enter ou Espaço.
 - Colocação de bomba com K; limite atual de uma bomba ativa no grupo `bombs`.
 - A explosão se propaga nas quatro direções até o alcance configurado, para em blocos inquebráveis e destrói blocos quebráveis.
+- Cactos decorativos são colocados em cerca de 10% das paredes inquebráveis de padrão alternado, excluindo a primeira/última linha e coluna do retângulo usado real do `TileMapLayer`; a seleção muda a cada execução e não altera colisões.
 - Centro e pontas usam as animações não repetidas `center` e `default` do `AnimatedSprite2D`; os segmentos retos usam sprites estáticos.
 - Geração de 35 blocos quebráveis em posições embaralhadas, evitando o spawn do jogador e as células imediatamente à esquerda/direita.
 - Porta secreta posicionada sob bloco quebrável e revelada quando esse bloco é destruído; usa `closed-door.png` enquanto houver inimigos no grupo `enemies`, e seu corpo sólido bloqueia o jogador. Quando o grupo fica vazio, usa `open-door.png`, remove o bloqueio e libera a entrada para a cena de transição.
